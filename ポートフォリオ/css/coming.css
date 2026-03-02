@@ -1,0 +1,646 @@
+/* 基本スタイル */
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f2;
+    color: #111;
+    line-height: 1.6;
+    font-weight: bold;
+}
+html {
+    scroll-behavior: smooth;
+
+}
+/* ヘッダー */
+header {
+    background-color: #fff;
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    color: #007185;
+    font-size: 1.8em;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #111;
+    padding: 8px 15px;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+header nav a:hover {
+    background-color: #ddd;
+}
+
+/* 検索ボックス */
+
+header input[type="text"] {
+    position: absolute;
+    top: 15px; 
+    right: 20px; 
+    padding: 8px 10px;
+    border: 2px solid #a88734;
+    border-radius: 4px;
+    width: 200px; 
+    font-size: 1em;
+}
+
+header input[type="text"]:focus {
+    outline: none;
+    border-color: #e77600;
+    box-shadow: 0 0 5px rgba(231, 118, 0, 0.5);
+}
+
+
+.preparing-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    
+}
+.preparing-message,
+.coming-soon {
+    font-size: 24px;
+    font-weight: bold;
+    color: #555;
+    opacity: 0; /* 初期状態は透明 */
+    animation: fadeIn 1.5s ease-in forwards;
+}
+
+/* アニメーションする線 */
+.line {
+    width: 200px;
+    height: 5px;
+    margin: 10px auto;
+    background-image: linear-gradient(45deg, #232f3e 25%, transparent 25%, transparent 50%, #232f3e 50%, #232f3e 75%, transparent 75%, transparent);
+    background-size: 10px 10px;
+    background-repeat: repeat-x;
+    animation: loadingAnimation 1s linear infinite; 
+}
+/* 背景の動き */
+@keyframes loadingAnimation {
+    0% { background-position: -20px 100%; }
+    100% { background-position: 0 100%; }
+}
+/* アニメーションエリア */
+.animation-area {
+    position: fixed;
+    bottom: 73px; 
+    left: 0;
+    width: 100%;
+    height: 200px; 
+    overflow: hidden;
+    z-index: -1; 
+    pointer-events: none; 
+}
+
+.purchase-button {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: bold;
+    border: 2px solid transparent; 
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15); 
+    transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+}
+
+.purchase-button:hover {
+    transform: scale(1.03); 
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2); 
+}
+.other-button {
+    margin-top: 20px;
+    background-color: #1a95ce; 
+}
+
+.other-button:hover {
+    background-color: #1e85b5;
+    border-color: #1977a3;
+}
+
+.animal {
+    position: absolute;
+    z-index: -9999;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+    object-fit: contain;
+}
+
+
+.animal1 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 80s;
+    animation-delay: 0s;
+    height: 44px;
+    width: auto;
+    bottom: 57px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+
+.animal2 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 20s;
+    animation-delay:5s;
+    height: 65px;
+    width: auto;
+    bottom: 120px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+
+.animal2-2 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 20s;
+    animation-delay:15s;
+    height: 75px;
+    width: auto;
+    bottom: 120px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+.animal3 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 60s;
+    animation-delay: 30s;
+    height: 50px;
+    width: auto;
+    bottom: 57px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+.animal4 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 120s;
+    animation-delay: 20s;
+    height: 20px;
+    width: auto;
+    bottom: 56px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+.animal5 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 40s;
+    animation-delay: 18s;
+    height: 70px;
+    width: auto;
+    bottom: 55px; /* 画面下からの距離を指定 */
+    z-index: -25;
+}
+.animal6 {
+    left: -250px;
+    animation-name: walk-straight2;
+    animation-duration: 50s;
+    animation-delay: 25s;
+    height: 50px;
+    width: auto;
+    bottom:  55px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+.animal7 {
+    left: 0px;
+    animation-name: walk-straight2;
+    animation-duration: 450s;
+    animation-delay: 0s;
+    height: 20px;
+    width: auto;
+    bottom:  55px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+.haiakei {
+    left: -1400px;
+    animation-name: haieki;
+    animation-duration: 110s;
+    animation-delay: 0s;
+    height: 110px;
+    width: auto;
+    bottom: 55px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+.haiakei2 {
+    left: -1400px;
+    animation-name: haieki;
+    animation-duration: 110s;
+    animation-delay: 3s;
+    height: 40px;
+    width: auto;
+    bottom: 57px; /* 画面下からの距離を指定 */
+    z-index: -20;
+}
+
+
+/* 高さの調整（例） */
+.animal-height-60 {
+    height: 60px;
+}
+.animal-height-100 {
+    height: 100px;
+}
+/* アニメーション定義 (左右に揺れる) */
+@keyframes walk1 {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+    5% {
+        transform: translateX(calc(5vw)) rotate(-5deg);
+    }
+    15% {
+        transform: translateX(calc(15vw)) rotate(6deg);
+    }
+    25% {
+        transform: translateX(calc(25vw)) rotate(-3deg);
+    }
+    35% {
+        transform: translateX(calc(35vw)) rotate(4deg);
+    }
+    45% {
+        transform: translateX(calc(45vw)) rotate(-6deg);
+    }
+    55% {
+        transform: translateX(calc(55vw)) rotate(2deg);
+    }
+    65% {
+        transform: translateX(calc(65vw)) rotate(-4deg);
+    }
+    75% {
+        transform: translateX(calc(75vw)) rotate(7deg);
+    }
+    85% {
+        transform: translateX(calc(85vw)) rotate(-5deg);
+    }
+    95% {
+        transform: translateX(calc(95vw)) rotate(3deg);
+    }
+    100% {
+        transform: translateX(calc(100vw + 75px)) rotate(0deg);
+    }
+}
+
+/* アニメーション定義 (まっすぐ移動) *//*
+@keyframes walk-straight2 {
+    0% {
+        transform: translateX(-75px);
+    }
+    100% {
+        transform: translateX(calc(120vw + 75px));
+    }
+}
+*/
+@keyframes walk-straight2 {
+    0% {
+        transform: translateX(-75px);
+    }
+    100% {
+        transform: translateX(calc(200vw + 75px)); 
+    }
+}
+
+@keyframes haieki {
+    0% {
+        transform: translateX(calc(200vw + 75px));
+    }
+    100% {
+        transform: translateX(-75px);
+    }
+}
+
+.pond-image {
+    background-image: url("../images/背景3.png");
+    background-size: 30% auto;
+    background-repeat: repeat-x;
+    background-position: center bottom;
+    height: 200px; /* 必要に応じて調整 */
+    position: fixed; /* 固定位置に */
+    bottom: 0; /* 画面の一番下に */
+    left: 0;
+    width: 100%; /* 画面幅いっぱいに */
+    z-index: -999; /* フッターより下に表示 */
+    margin-bottom: 120px; /* フッターの高さ分だけ上にずらす */
+}
+/* フッターを画面下部に固定 */
+footer {
+    background-color: #232f3e;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+}
+
+/* フッター内のリンクを中央揃え */
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+footer ul li {
+    margin: 0 15px;
+}
+
+footer a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* スマホ向け調整：中央配置 */
+@media screen and (max-width: 768px) {
+    /* フッターを画面下部に固定 */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px; /* フッター全体のpaddingを小さくする */
+    font-size: 0.8em;
+    position: fixed; /* フッターを固定 */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #232f3e;
+    color: #fff;
+    z-index: 1000; /* フッターがアニメーションより背面に */
+}
+
+    footer p {
+        white-space: nowrap;
+        margin: 5px 0; /* 上下のmarginを小さくする */
+    }
+
+    footer ul {
+        display: flex;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 5px; /* リンク間のgapを小さくする */
+        margin: 5px 0; /* 上下のmarginを小さくする */
+        padding: 0;
+    }
+
+    footer ul li {
+        white-space: nowrap;
+        margin: 0 5px; /* 左右のmarginを小さくする */
+    }
+
+    footer a {
+        padding: 4px 8px; /* paddingを小さくする */
+    }
+}
+/* アニメーション */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* スマホ向けヘッダー調整 */
+@media screen and (max-width: 800px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* ヘッダーのナビゲーションを横並びに */
+    header nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+        display: flex;
+        justify-content: center; /* または flex-start など */
+        gap: 15px;
+        flex-wrap: wrap; /* 追加 */
+    }
+    
+    header nav a {
+        white-space: nowrap; /* メニュー項目が改行しないように */
+        /* その他のスタイル */
+    }
+
+    header input[type="text"] {
+        position: static;
+        margin-top: 10px;
+        width: 80%;
+        max-width: 250px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}  
+/* スマホ向けヒーローセクション */
+@media screen and (max-width: 768px) {
+    .hero {
+        height: 250px;
+        padding: 15px;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+    .image-container {
+        position: fixed;
+        bottom: 50px; /* フッターの高さに合わせて調整 */
+        left: 0;
+        width: 100%;
+        height: 200px; /* pond-image と animation-area の高さ */
+    }
+      
+      .pond-image {
+        background-image: url("../images/背景3.png");
+        background-size: 50% auto;
+        background-repeat: repeat-x;
+        background-position: center bottom ;
+        margin-bottom: 75px;
+        height: 100%; /* 親要素の高さに合わせる */
+        width: 100%; /* 親要素の幅に合わせる */
+        z-index: -999;
+        pointer-events: none;
+      }
+      
+      /* アニメーションエリアをフッターの上に配置 */
+/* アニメーションエリアをフッターの上に配置 */
+.animation-area {
+    position: fixed;
+    bottom: 25px; 
+    left: 0;
+    width: 100%;
+    height: 200px; 
+    overflow: hidden;
+    z-index: 1; 
+    pointer-events: none; 
+}
+  
+    .animal {
+        position: absolute;
+        z-index: -9999;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        will-change: transform;
+        object-fit: contain;
+    }
+    
+    
+    .animal1 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 60s;
+        animation-delay: 0s;
+        height: 20px;
+        width: auto;
+        bottom: 56px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    
+    .animal2 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 20s;
+        animation-delay:5s;
+        height: 25px;
+        width: auto;
+        bottom: 120px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    
+    .animal2-2 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 20s;
+        animation-delay:15s;
+        height: 35px;
+        width: auto;
+        bottom: 120px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    .animal3 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 60s;
+        animation-delay: 30s;
+        height: 30px;
+        width: auto;
+        bottom: 55px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    .animal4 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 120s;
+        animation-delay: 10s;
+        height: 15px;
+        width: auto;
+        bottom: 56px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    .animal5 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 30s;
+        animation-delay: 18s;
+        height: 35px;
+        width: auto;
+        bottom: 55px; /* 画面下からの距離を指定 */
+        z-index: -25;
+    }
+    .animal6 {
+        left: -250px;
+        animation-name: walk-straight2;
+        animation-duration: 50s;
+        animation-delay: 25s;
+        height: 25px;
+        width: auto;
+        bottom:  55px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    .animal7 {
+        left: 0px;
+    animation-name: walk-straight2;
+    animation-duration: 450s;
+    animation-delay: 0s;
+        height: 15px;
+        width: auto;
+        bottom:  55px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+    .haiakei {
+        left: 00px;
+        animation-name: haieki;
+        animation-duration: 60s;
+        animation-delay: 0s;
+        height: 70px;
+        width: auto;
+        bottom: 56px; /* 画面下からの距離を指定 */
+        z-index: 20;
+    }
+    .haiakei2 {
+        left: -1400px;
+        animation-name: haieki;
+        animation-duration: 110s;
+        animation-delay: 3s;
+        height: 40px;
+        width: auto;
+        bottom: 57px; /* 画面下からの距離を指定 */
+        z-index: -20;
+    }
+}
+/* スマホ向け特徴セクション */
+@media screen and (max-width: 768px) {
+    .feature-list {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .feature {
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+/* スマホ向けランキング */
+@media screen and (max-width: 768px) {
+    .ranking-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}

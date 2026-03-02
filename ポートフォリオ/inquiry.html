@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ - 小動物と暮らす</title>
+    <link rel="stylesheet" href="css/inquiry.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Huggy Pals" style="height: 100px;margin-bottom: -20px;"></a>
+        </div> <!-- /logo -->
+        <nav>
+            <ul>
+                <li><a href="index.html">トップ</a></li>
+                <li><a href="bay.html">フード</a></li>
+                <li><a href="bay.html">おもちゃ</a></li>
+                <li><a href="bay.html">ケージ</a></li>
+                <li><a href="bay.html">お手入れ用品</a></li>
+                <li><a href="inquiry.html">問い合わせ</a></li>
+            </ul>
+        </nav>
+        <input type="text" placeholder="キーワードで検索">
+    </header>
+    <main class="contact-form-container">
+        <h2>お問い合わせフォーム</h2>
+        <p>ご意見・ご質問などございましたら、お気軽にお問い合わせください。</p>
+        <form action="/submit-form" method="post">
+            <div class="form-group">
+                <label for="name">お名前</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">メールアドレス</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">件名</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="message">お問い合わせ内容</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-button">送信</button>
+        </form>
+    </main>
+    <div class="image-container">
+        <div class="pond-image"></div>
+        </div>
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2025 Hugyy pals</p>
+        <ul>
+            <li><a href="#">運営者情報</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+            <li><a href="inquiry.html">お問い合わせ</a></li>
+        </ul>
+    </footer>
+
+</html>

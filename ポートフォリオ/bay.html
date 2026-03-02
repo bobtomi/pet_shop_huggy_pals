@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小動物と暮らす - 購入ページ</title>
+    <link rel="stylesheet" href="css/bay.css">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header id="top">
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Huggy Pals" style="height: 100px;margin-bottom: -20px;"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">トップ</a></li>
+                <li><a href="#" onclick="filterBy('type', 'フード')">フード</a></li>
+                <li><a href="#" onclick="filterBy('type', 'おもちゃ')">おもちゃ</a></li>
+                <li><a href="#" onclick="filterBy('type', 'ケージ')">ケージ</a></li>
+                <li><a href="#" onclick="filterBy('type', 'お手入れ用品')">お手入れ用品</a></li>
+                <li><a href="inquiry.html">問い合わせ</a></li>
+            </ul>
+        </nav>
+        <input type="text" id="searchInput" placeholder="商品を検索..." oninput="searchProduct()">
+    </header>
+
+    <p class="moc"><span id="displayTitle">おすすめ商品</span>を表示中</p>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>商品カテゴリ</h2>
+            <ul>
+                <li><a href="#" onclick="filterBy('animal', 'すべて')">すべて表示</a></li>
+                <li><a href="#" onclick="filterBy('type', 'フード')">フード</a></li>
+                <li><a href="#" onclick="filterBy('type', 'おもちゃ')">おもちゃ</a></li>
+                <li><a href="#" onclick="filterBy('type', 'ケージ')">ケージ</a></li>
+                <li><a href="#" onclick="filterBy('type', 'お手入れ用品')">お手入れ用品</a></li>
+            </ul>
+
+            <h2>動物カテゴリ</h2>
+            <ul>
+                <li><a href="#" onclick="filterBy('animal', 'ハムスター')">ハムスター</a></li>
+                <li><a href="#" onclick="filterBy('animal', 'うさぎ')">うさぎ</a></li>
+                <li><a href="#" onclick="filterBy('animal', 'チンチラ')">チンチラ</a></li>
+                <li><a href="#" onclick="filterBy('animal', 'モルモット')">モルモット</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <section class="product-list" id="productList"></section>
+        </main>
+    </div>
+
+    <div id="compare-bar">
+        <span id="comp-count">0件選択中</span>
+        <button onclick="openCompareModal()" style="background:#e47911; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">今すぐ価格を比較する</button>
+        <button onclick="clearComparison()" style="background:#666; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:0.8em;">クリア</button>
+    </div>
+
+    <div id="compare-modal">
+        <div class="modal-content">
+            <button onclick="closeCompareModal()" class="close-modal">&times;</button>
+            <h2 style="text-align:center; color:#007185; margin-bottom:10px;">最安値をチェック</h2>
+            <div id="modal-table-container" style="overflow-x:auto;"></div>
+        </div>
+    </div>
+
+    <script>
+        const categoryImages = {
+            "ハムスター": { "フード": "images/hamster_food.png", "おもちゃ": "images/hamster_toy.png", "ケージ": "images/hamster_cage.png", "お手入れ用品": "images/hamster_care.png" },
+            "うさぎ": { "フード": "images/rabbit_food.png", "おもちゃ": "images/rabbit_toy.png", "ケージ": "images/rabbit_cage.png", "お手入れ用品": "images/rabbit_care.png" },
+            "チンチラ": { "フード": "images/chinchilla_food.png", "おもちゃ": "images/chinchilla_toy.png", "ケージ": "images/chinchilla_cage.png", "お手入れ用品": "images/chinchilla_care.png" },
+            "モルモット": { "フード": "images/guineapig_food.png", "おもちゃ": "images/guineapig_toy.png", "ケージ": "images/guineapig_cage.png", "お手入れ用品": "images/guineapig_care.png" }
+        };
+
+        const animals = ["ハムスター", "うさぎ", "チンチラ", "モルモット"];
+        
+        const baseProducts = {
+            "ハムスター": [
+                { name: "ひかりハムハム", type: "フード", amz: 580, rak: 620, yah: 600 },
+                { name: "ハムスターセレクション", type: "フード", amz: 980, rak: 1050, yah: 1020 },
+                { name: "彩食健美 ハムスター", type: "フード", amz: 450, rak: 480, yah: 460 },
+                { name: "サイレントホイール フラット17", type: "おもちゃ", amz: 1800, rak: 1980, yah: 1900 },
+                { name: "かじり木コーン S", type: "おもちゃ", amz: 220, rak: 250, yah: 240 },
+                { name: "グラスハーモニー450", type: "ケージ", amz: 5500, rak: 5980, yah: 5800 },
+                { name: "ルーミィ ベーシック", type: "ケージ", amz: 4800, rak: 5200, yah: 5100 },
+                { name: "サラっとアンデス", type: "お手入れ用品", amz: 600, rak: 680, yah: 650 },
+                { name: "柔ごこち 1kg", type: "お手入れ用品", amz: 850, rak: 920, yah: 900 },
+                { name: "小動物の爪切り", type: "お手入れ用品", amz: 780, rak: 850, yah: 820 }
+            ],
+            "うさぎ": [
+                { name: "バニーセレクション メンテナンス", type: "フード", amz: 1800, rak: 1980, yah: 1900 },
+                { name: "パスチャーチモシー", type: "フード", amz: 650, rak: 720, yah: 700 },
+                { name: "チモシーの極み", type: "フード", amz: 1200, rak: 1350, yah: 1300 },
+                { name: "わらっこ座ぶとん L", type: "おもちゃ", amz: 850, rak: 950, yah: 900 },
+                { name: "空中ハウス", type: "おもちゃ", amz: 2200, rak: 2500, yah: 2400 },
+                { name: "イージーホーム60 セットネクスト", type: "ケージ", amz: 12000, rak: 13500, yah: 13000 },
+                { name: "コンフォート60", type: "ケージ", amz: 15800, rak: 16800, yah: 16500 },
+                { name: "ボリュームワイド 牧草", type: "お手入れ用品", amz: 980, rak: 1100, yah: 1050 },
+                { name: "ヒノキア 消臭砂", type: "お手入れ用品", amz: 1100, rak: 1250, yah: 1200 },
+                { name: "ラビット グルーミングブラシ", type: "お手入れ用品", amz: 1500, rak: 1700, yah: 1650 }
+            ],
+            "チンチラ": [
+                { name: "チンチラセレクション", type: "フード", amz: 1500, rak: 1650, yah: 1600 },
+                { name: "チンチラバランスフード", type: "フード", amz: 1200, rak: 1300, yah: 1280 },
+                { name: "チンチラステージ", type: "おもちゃ", amz: 1100, rak: 1200, yah: 1150 },
+                { name: "メッシュトンネル L", type: "おもちゃ", amz: 2500, rak: 2800, yah: 2700 },
+                { name: "ハイメッシュ", type: "ケージ", amz: 13800, rak: 15000, yah: 14500 },
+                { name: "イージーホーム80 ハイ", type: "ケージ", amz: 18500, rak: 19800, yah: 19500 },
+                { name: "チンチラサンド 1.5kg", type: "お手入れ用品", amz: 950, rak: 1100, yah: 1050 },
+                { name: "デグーサンド", type: "お手入れ用品", amz: 850, rak: 980, yah: 950 }
+            ],
+            "モルモット": [
+                { name: "モルモットセレクション", type: "フード", amz: 1400, rak: 1550, yah: 1500 },
+                { name: "モルモットディナー", type: "フード", amz: 850, rak: 950, yah: 900 },
+                { name: "ほっこりマット", type: "おもちゃ", amz: 1200, rak: 1350, yah: 1300 },
+                { name: "ウッドステップ", type: "おもちゃ", amz: 900, rak: 1050, yah: 1000 },
+                { name: "モルモットケージ 80", type: "ケージ", amz: 11000, rak: 12500, yah: 12000 },
+                { name: "パインの木屑", type: "お手入れ用品", amz: 750, rak: 850, yah: 800 },
+                { name: "小動物用 爪切り", type: "お手入れ用品", amz: 800, rak: 900, yah: 880 }
+            ]
+        };
+
+        const allProducts = [];
+        animals.forEach(a => {
+            baseProducts[a].forEach((p) => {
+                allProducts.push({
+                    id: allProducts.length + 1,
+                    animal: a,
+                    type: p.type,
+                    name: p.name,
+                    desc: `${a}に人気の「${p.name}」です。品質を重視したおすすめ商品です。`,
+                    amz: p.amz, rak: p.rak, yah: p.yah
+                });
+            });
+        });
+
+        function getSearchUrls(name) {
+            return {
+                amz: `https://www.amazon.co.jp/s?k=${encodeURIComponent(name)}`,
+                rak: `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(name)}/`,
+                yah: `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(name)}`
+            };
+        }
+
+        function render(list) {
+            const container = document.getElementById('productList');
+            if (!container) return;
+            container.innerHTML = '';
+            list.forEach(p => {
+                const article = document.createElement('article');
+                article.className = 'product-item';
+                const illustSrc = categoryImages[p.animal][p.type];
+                const urls = getSearchUrls(p.name);
+
+                article.innerHTML = `
+                    <h3>${p.name}</h3>
+                    <div class="description-area">
+                        <p>${p.desc}</p>
+                    </div>
+                    <div class="image-price-container">
+                        <img src="${illustSrc}" alt="${p.animal}${p.type}">
+                        <div class="price-button-area">
+                            <div class="price-button-row">
+                                <p>Amazon: <span class="price">¥${p.amz}</span></p>
+                                <a href="${urls.amz}" target="_blank" class="button">購入</a>
+                            </div>
+                            <div class="price-button-row">
+                                <p>楽天市場: <span class="price">¥${p.rak}</span></p>
+                                <a href="${urls.rak}" target="_blank" class="button">購入</a>
+                            </div>
+                            <div class="price-button-row">
+                                <p>Yahoo!: <span class="price">¥${p.yah}</span></p>
+                                <a href="${urls.yah}" target="_blank" class="button">購入</a>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="compare-selector">
+                        <input type="checkbox" class="compare-check" data-id="${p.id}" onchange="updateCompareCount()"> 比較に選ぶ
+                    </label>
+                `;
+                container.appendChild(article);
+            });
+        }
+
+        function filterBy(key, val) {
+            document.getElementById('displayTitle').innerText = val;
+            if (val === 'すべて') {
+                render(allProducts);
+            } else {
+                render(allProducts.filter(p => p[key] === val));
+            }
+        }
+
+        function searchProduct() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            render(allProducts.filter(p => p.name.toLowerCase().includes(q)));
+        }
+
+        function updateCompareCount() {
+            const checkedCount = document.querySelectorAll('.compare-check:checked').length;
+            const bar = document.getElementById('compare-bar');
+            bar.style.display = checkedCount > 0 ? 'flex' : 'none';
+            document.getElementById('comp-count').innerText = checkedCount + "件選択中";
+        }
+
+        function clearComparison() {
+            document.querySelectorAll('.compare-check').forEach(cb => cb.checked = false);
+            updateCompareCount();
+        }
+
+        function openCompareModal() {
+            const selectedIds = Array.from(document.querySelectorAll('.compare-check:checked')).map(cb => cb.getAttribute('data-id'));
+            const selectedItems = allProducts.filter(p => selectedIds.includes(p.id.toString()));
+            
+            let tableHtml = `<table>
+                <tr>
+                    <th>ショップ</th>` + 
+                    selectedItems.map(item => `<th>${item.name}</th>`).join('') + 
+                `</tr>
+                <tr>
+                    <td style="font-weight:bold;">Amazon</td>` + 
+                    selectedItems.map(item => {
+                        const urls = getSearchUrls(item.name);
+                        return `<td><span class="price">¥${item.amz}</span><br><a href="${urls.amz}" target="_blank" class="comp-buy-btn">購入</a></td>`;
+                    }).join('') + 
+                `</tr>
+                <tr>
+                    <td style="font-weight:bold;">楽天市場</td>` + 
+                    selectedItems.map(item => {
+                        const urls = getSearchUrls(item.name);
+                        return `<td><span class="price">¥${item.rak}</span><br><a href="${urls.rak}" target="_blank" class="comp-buy-btn">購入</a></td>`;
+                    }).join('') + 
+                `</tr>
+                <tr>
+                    <td style="font-weight:bold;">Yahoo!</td>` + 
+                    selectedItems.map(item => {
+                        const urls = getSearchUrls(item.name);
+                        return `<td><span class="price">¥${item.yah}</span><br><a href="${urls.yah}" target="_blank" class="comp-buy-btn">購入</a></td>`;
+                    }).join('') + 
+                `</tr>
+            </table>`;
+
+            document.getElementById('modal-table-container').innerHTML = tableHtml;
+            document.getElementById('compare-modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compare-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onload = () => render(allProducts);
+    </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+/* 基本スタイル */
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f2;
+    color: #333; /* 全体の文字色を少し濃くする */
+    line-height: 1.6;
+    font-weight: bold;
+    background-image: url("../images/背景2.png");
+    background-size: 30% auto;
+    background-repeat: repeat-x;
+    background-position: center bottom 120px; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ヘッダー (変更なし) */
+header {
+    background-color: #fff;
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    color: #007185;
+    font-size: 1.8em;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #111;
+    padding: 8px 15px;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+header nav a:hover {
+    background-color: #ddd;
+}
+
+/* 検索ボックス (変更なし) */
+header input[type="text"] {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    padding: 8px 10px;
+    border: 2px solid #a88734;
+    border-radius: 4px;
+    width: 200px;
+    font-size: 1em;
+}
+
+header input[type="text"]:focus {
+    outline: none;
+    border-color: #e77600;
+    box-shadow: 0 0 5px rgba(231, 118, 0, 0.5);
+}
+
+/* フォームコンテナ */
+.contact-form-container {
+    max-width: 600px;
+    margin: 50px auto; /* 上下のマージンを大きくして中央配置 */
+    background-color: #fff;
+    padding: 40px; /* パディングを少し大きく */
+    border-radius: 10px; /* 角を少し丸く */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* 少し強めの影 */
+    min-height: 400px; /* 最小高さを設定 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 垂直方向中央揃え */
+    align-items: center; /* 水平方向中央揃え */
+}
+
+.contact-form-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007185;
+}
+
+.contact-form-container p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666; /* 少し落ち着いた色 */
+    font-size: 1.1em; /* 少し大きく */
+}
+
+/* フォーム内の要素を中央寄せにする */
+.contact-form-container form {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* フォーム要素を親要素いっぱいに広げる */
+}
+
+.form-group {
+    margin-bottom: 25px; /* 間隔を少し広げる */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px; /* ラベルと入力欄の間隔を広げる */
+    font-weight: bold;
+    color: #444; /* ラベルの色を調整 */
+    text-align: left;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px; /* パディングを調整 */
+    border: 1px solid #ccc;
+    border-radius: 8px; /* 角を少し丸く */
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+    outline: none; /* フォーカス時のデフォルトの枠線を削除 */
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px; /* textarea の最小の高さを設定 */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group textarea:focus {
+    border-color: #007185;
+    box-shadow: 0 0 8px rgba(0, 113, 133, 0.3); /* 少し広範囲の影 */
+}
+
+/* 送信ボタン */
+.submit-button {
+    background-color: #007185;
+    color: white;
+    padding: 14px 22px; /* パディングを調整 */
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* 変形も追加 */
+    margin-top: 20px; /* 上マージンを追加 */
+}
+
+.submit-button:hover {
+    background-color: #005a63;
+    transform: scale(1.05); /* 少し拡大 */
+}
+
+.submit-button:active {
+    transform: scale(0.95); /* 少し縮小 */
+}
+
+
+/* フッター (変更なし) */
+footer {
+    background-color: #232f3e;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+footer ul li {
+    margin: 0 15px;
+}
+
+footer a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+.main{
+    
+}
+/* レスポンシブ対応 */
+@media screen and (max-width: 768px) {
+    /* 基本スタイル */
+body {
+    background-image: url("../images/背景2.png");
+    background-size: 30% auto;
+    background-repeat: repeat-x;
+    background-position: center bottom 145px; 
+}
+    header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* ヘッダーのナビゲーションを横並びに */
+    header nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+        display: flex;
+        justify-content: center; /* または flex-start など */
+        gap: 15px;
+        flex-wrap: wrap; /* 追加 */
+    }
+    
+    header nav a {
+        white-space: nowrap; /* メニュー項目が改行しないように */
+        /* その他のスタイル */
+    }
+
+    header input[type="text"] {
+        position: static;
+        margin-top: 10px;
+        width: 80%;
+        max-width: 250px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    /* フォームコンテナ */
+    .contact-form-container {
+        max-width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+        display: flex; /* Flexbox を使用 */
+        flex-direction: column; /* 縦方向に並べる */
+        align-items: center; /* 水平方向に中央揃え */
+    }
+
+    .contact-form-container h2 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+        text-align: center;
+        width: 100%; /* 幅を100%に */
+    }
+
+    .contact-form-container p {
+        font-size: 0.9em;
+        margin-bottom: 20px;
+        text-align: center;
+        width: 100%; /* 幅を100%に */
+    }
+
+    /* フォームグループ */
+    .form-group {
+        margin-bottom: 15px;
+        width: 100%; /* 幅を100%に */
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.9em;
+        margin-bottom: 5px;
+        text-align: left;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.9em;
+        border-radius: 5px;
+        box-sizing: border-box; /* padding を含めた幅にする */
+    }
+
+    /* 送信ボタン */
+    .submit-button {
+        font-size: 1em;
+        padding: 10px 18px;
+        margin-top: 15px;
+        width: auto; /* 自動幅にする */
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+        /* スマホ向けフッター */
+@media screen and (max-width: 800px) {
+    footer ul {
+        gap: 10px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        margin: 10px auto; /* スマホでは上下マージンを調整 */
+    }
+    footer  a {
+        font-size: 0.9em;
+        padding: 6px 10px;
+    }
+}
+}
+   
+    
